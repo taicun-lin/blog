@@ -1,0 +1,26 @@
+{
+  "sections": [
+    {
+      "title": "用一台遠端夾取裝置驗證兩個平台",
+      "text": "參加 2024 AMD AI Developer Challenge 時，我想實際走一遍 AMD 平台的模型部署流程，並把視覺辨識接到能從遠端操作的裝置。夾取是容易觀察的任務，能同時展示畫面辨識、操作指令與機構動作。"
+    },
+    {
+      "title": "Ryzen AI 處理畫面，KR260 處理動作",
+      "text": "我在 AMD Ryzen AI 端部署模型並驗證推論，藉此熟悉 AMD 的 AI 工具鏈及 NPU 開發流程。裝置控制端以 Xilinx Kria KR260 搭配 ROS 2 開發，承接遠端操作與機器人控制。"
+    },
+    {
+      "title": "從使用者的角度看一次操作",
+      "text": "操作人員從遠端利用畫面辨識的資訊輔助判斷，再透過控制端操作夾取裝置。這讓同一個任務可以檢查兩段工作是否接得起來：視覺端能否提供操作所需的資訊，控制端能否把遠端操作落到實體機構。"
+    },
+    {
+      "title": "驗證與成果",
+      "text": "完成視覺辨識、ROS 2 控制與遠端操作整合，並把實作過程公開在 Hackster。這次競賽讓我在同一個原型裡走過 AMD 平台推論部署與 Kria 機器人控制的開發流程。"
+    }
+  ],
+  "links": [
+    {
+      "label": "Hackster｜TeleAI Claw Machine",
+      "url": "https://www.hackster.io/mojocuncun/teleai-claw-machine-b985f1"
+    }
+  ]
+}

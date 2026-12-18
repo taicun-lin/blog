@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "從一句話到一次抓取",
+      "text": "在 Intel Connection／CIIF 2026 的展示裡，操作人員可以用口語指定 JAKA Zu7 到某個區域抓取。讓手臂聽到指令只是第一步。系統還要理解操作意圖、送出設備指令，並讓操作人員從同一個畫面掌握運行狀態。"
+    },
+    {
+      "title": "語音如何變成設備指令",
+      "text": "我用 OpenVINO 部署 Qwen3-ASR，先把語音轉成文字，再由指令解析程式取得抓取區域。解析後的指令交給我開發的 Modbus TCP 控制程式，透過 JAKA Zu7 的數位輸入與輸出訊號整合自動抓取、模式切換和暫停恢復。語音辨識與手臂控制因此有清楚的交接點。"
+    },
+    {
+      "title": "同一個工作區裡的三種視覺訊號",
+      "text": "我用 OpenCV 的 HSV 色彩空間辨識不同區域的顏色，用 OCR 讀取畫面上的字元，另以人員安全裝備偵測取得工安相關訊號。依展示情境，視覺事件可觸發速度調整、警示燈或停止動作。"
+    },
+    {
+      "title": "MQTT 與 Modbus 各負責什麼",
+      "text": "我規劃跨程序通訊，讓語音、視覺與控制模組透過 MQTT 交換事件和狀態，再由 Flask Web UI 呈現運行資訊。MQTT 串的是軟體模組，Modbus TCP 接的是設備控制，讓操作員在畫面上看到的狀態能與實機流程對照。"
+    },
+    {
+      "title": "驗證與成果",
+      "text": "完成從口語下令到 JAKA Zu7 實機抓取的端到端驗證，並於展會部署展示。整合測試涵蓋 AI 推論、MQTT 通訊、Modbus 控制和 Web UI。下方影片收錄 JAKA 展示採訪片段。"
+    }
+  ],
+  "media": [
+    {
+      "type": "video",
+      "file": "interview-jaka.mp4",
+      "caption": "JAKA 展示採訪片段。"
+    }
+  ],
+  "links": [
+    {
+      "label": "JAKA 採訪原始連結",
+      "url": "https://weixin.qq.com/sph/ApQ726noXm"
+    }
+  ]
+}

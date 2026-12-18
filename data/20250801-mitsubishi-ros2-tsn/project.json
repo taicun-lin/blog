@@ -1,0 +1,38 @@
+{
+  "sections": [
+    {
+      "title": "讓三種技術在同一個場景裡運作",
+      "text": "與 Mitsubishi Electric 合作時，我規劃把機械手臂、工業通訊和邊緣視覺放進同一套實機展示。觀眾可以同時看到手臂運作、工業電腦分析畫面，以及展場如何用指定區域的人員偵測呈現智慧製造情境。"
+    },
+    {
+      "title": "先把設備與通訊的角色說清楚",
+      "text": "Mitsubishi Electric 提供機械手臂，iEi 工業電腦承載邊緣視覺應用。合作展示運用雙方產品對 ROS 2 與 CC-Link TSN 的支援：ROS 2 用於機器人應用整合，CC-Link TSN 用於呈現即時工業通訊。兩種技術在展示裡對應不同的整合需求。"
+    },
+    {
+      "title": "我負責的危險區域辨識",
+      "text": "我開發指定區域的人員偵測。當畫面中的人員進入預先設定的範圍，系統便能辨識該事件。我把這個視覺情境與機器人和通訊整合在同一套展示流程，呈現邊緣視覺在工業設備旁的用途。"
+    },
+    {
+      "title": "驗證與成果",
+      "text": "在台北自動化工業展完成合作方案的實機展示。展示涵蓋機器人控制、工業通訊及指定區域的人員辨識。下方合作資料及 ROS 2 驅動程式連結可供查閱。"
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "file": "mitsubishi-tsn.jpeg",
+      "alt": "Mitsubishi Electric 與 iEi 的 ROS 2 及工業通訊展示資料",
+      "caption": "ROS 2 與 CC-Link TSN 的合作展示資料。"
+    }
+  ],
+  "links": [
+    {
+      "label": "iEi 合作新聞",
+      "url": "https://www.ieiworld.com/en/news/con_show.php?cid=1412"
+    },
+    {
+      "label": "MELFA ROS 2 Driver",
+      "url": "https://github.com/Mitsubishi-Electric-Asia/melfa_ros2_driver"
+    }
+  ]
+}

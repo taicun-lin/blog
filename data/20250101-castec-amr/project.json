@@ -1,0 +1,26 @@
+{
+  "sections": [
+    {
+      "title": "需要能反覆跑完的開發流程",
+      "text": "Castec 要把 AI 視覺加到自主移動機器人（AMR）上。導入的工作包含標註場域影像、訓練和驗證模型，以及把更新後的模型帶回設備測試。我協助把這些步驟串起來，讓合作團隊後續能沿用同一套流程。"
+    },
+    {
+      "title": "用 Geti 建立模型迭代路徑",
+      "text": "我以 Intel Geti 搭配 NVIDIA RTX 4090 建置資料標註、模型訓練及驗證流程。當團隊要用新的場域影像檢查或改善模型時，可以在同一套工具裡處理資料、調整模型，再進入設備端驗證。"
+    },
+    {
+      "title": "用 OpenVINO 把模型帶到 AMR",
+      "text": "我透過 OpenVINO 將模型部署至 iEi 工業電腦與 Castec AMR，並比較 Intel CPU、iGPU 與 NPU 的部署方式。選型時除了推論需求，也把整車功耗及續航列入考量，因為相同模型在開發機上可用，仍須回到車載條件下評估。"
+    },
+    {
+      "title": "驗證與成果",
+      "text": "完成 Intel Geti、OpenVINO、iEi 工業電腦與 Castec AMR 的概念驗證與展示。我負責協助平台整合，成果是一條可供合作團隊沿用的流程，從標註和訓練一路走到車端推論。"
+    }
+  ],
+  "links": [
+    {
+      "label": "Castec 產品與案例說明",
+      "url": "https://www.castec.com.tw/index.php?option=product&lang=en&task=pageinfo&id=226"
+    }
+  ]
+}

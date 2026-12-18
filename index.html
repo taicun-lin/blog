@@ -1,1 +1,670 @@
-TBD
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="林泰村（Taicun Lin）的技術專案集，記錄 Edge AI、工業視覺與機器人整合的技術決策、實作與驗證成果。">
+  <title>EdgeAI 技術作品集｜Taicun Lin 林泰村</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101f35;
+      --ink: #142239;
+      --muted: #4b5b71;
+      --line: #dce4ed;
+      --blue: #175aae;
+      --cyan: #81dfed;
+      font: 16px/1.65 system-ui, "Microsoft JhengHei", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: #f4f7fa; color: var(--ink); }
+    [hidden] { display: none !important; }
+    main { flex: 1; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    img, video { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid #369afa; outline-offset: 4px; }
+    .wrap { width: min(1140px, calc(100% - 76px)); margin-inline: auto; }
+    .site-header, .hero, .site-footer { background: var(--navy); color: white; }
+    .site-header { border-bottom: 1px solid #324157; }
+    .header-inner { min-height: 69px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 760; text-decoration: none; white-space: nowrap; }
+    .brand-icon { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #4e8496; border-radius: 7px; color: var(--cyan); font: 700 14px ui-monospace, monospace; }
+    .site-nav a { color: #dae7f3; text-decoration: none; font-size: .875rem; }
+    .site-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .hero-inner { display: grid; grid-template-columns: 1.23fr 1fr; align-items: center; gap: clamp(30px, 6vw, 88px); min-height: 388px; padding-block: 52px; }
+    .hero h1 { margin: 0; font-size: clamp(2.55rem, 6vw, 4.55rem); line-height: 1.1; letter-spacing: -.045em; }
+    .hero h1 span { display: block; margin-top: 5px; color: var(--cyan); letter-spacing: -.025em; }
+    .hero .intro { max-width: 30rem; margin: 16px 0 24px; color: #d2dfed; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .primary { display: inline-flex; gap: 10px; align-items: center; border-radius: 7px; padding: 9px 16px; background: var(--cyan); color: var(--navy); font-weight: 700; text-decoration: none; }
+    .primary:hover { background: #aff3fc; }
+    .folder-button { padding: 7px 12px; border: 1px solid #4e8496; border-radius: 7px; background: transparent; color: #d2dfed; font-size: .85rem; }
+    .folder-button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .profile { min-width: 0; padding: clamp(18px, 3.25vw, 34px); border: 1px solid #415875; border-radius: 12px; background: #182a43; }
+    .profile-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; }
+    .profile-heading h2 { margin: 0; font-size: clamp(1.1rem, 2.55vw, 1.6rem); line-height: 1.25; }
+    .portfolio-period { color: #c3d4e6; font-size: .825rem; white-space: nowrap; }
+    .profile .role { margin: 5px 0 0; color: #d2dfed; font-size: .95rem; }
+    .profile h3 { margin: 17px 0 0; padding-top: 16px; border-top: 1px solid #3f536d; color: var(--cyan); font-size: .8rem; font-weight: 700; letter-spacing: .09em; }
+    .skills { display: grid; gap: 7px; margin: 9px 0 0; }
+    .skills div { display: grid; grid-template-columns: minmax(5em, 1fr) minmax(0, 2.1fr); align-items: baseline; gap: 8px 12px; font-size: .85rem; }
+    .skills dt { color: white; font-weight: 650; }
+    .skills dd { margin: 0; color: #c3d4e6; }
+    .resume-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 4px 10px; border: 1px solid #4e8496; border-radius: 6px; color: var(--cyan); font-size: .8rem; font-weight: 650; text-decoration: none; }
+    .resume-link:hover { background: #253d57; border-color: var(--cyan); }
+    .projects { padding-block: 39px 66px; scroll-margin: 12px; }
+    .project-toolbar { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 20px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+    .project-toolbar h2 { margin: 0; font-size: clamp(1.65rem, 3.3vw, 2.2rem); line-height: 1.25; letter-spacing: -.03em; }
+    .project-count { margin: 0; color: var(--muted); font-size: .875rem; white-space: nowrap; }
+    .project-layout { display: grid; grid-template-columns: minmax(164px, .95fr) minmax(0, 4fr); align-items: start; gap: clamp(15px, 2.5vw, 28px); }
+    .project-layout.no-filters { grid-template-columns: minmax(0, 1fr); }
+    .filter-panel { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .filter-panel summary { padding: 3px 4px; font-size: .92rem; font-weight: 750; cursor: pointer; }
+    .filter-groups { display: grid; row-gap: 13px; margin-top: 9px; }
+    .filter-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .filter-group legend { width: 100%; margin: 0 0 5px; padding: 7px 5px 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; font-weight: 730; }
+    .filter-choice { display: block; width: 100%; border: 0; border-radius: 6px; padding: 5px 8px; color: var(--ink); background: transparent; text-align: start; font-size: .85rem; }
+    .filter-choice:hover { background: #f0f5fa; }
+    .filter-choice[aria-pressed="true"] { color: #164a80; background: #e6f0fb; font-weight: 730; }
+    .reset-filters { margin-top: 12px; padding: 4px 5px; border: 0; color: var(--blue); background: transparent; font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
+    .reset-filters:hover { color: var(--navy); }
+    .project-results { min-width: 0; container-type: inline-size; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.5vw, 18px); }
+    @container (min-width: 360px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @container (min-width: 740px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 5px #14223908; text-decoration: none; }
+    .card:hover { border-color: #7f9dbe; box-shadow: 0 6px 20px #122e4d16; }
+    .card img { width: 100%; aspect-ratio: 2; object-fit: cover; object-position: center 30%; background: #e8edf4; border-bottom: 1px solid var(--line); }
+    .card img.thumbnail-bottom { object-position: center 90%; }
+    .card-copy { display: flex; flex-direction: column; flex: 1; padding: 12px; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 7px; margin-bottom: 7px; }
+    .card-category { padding: 2px 7px; border-radius: 5px; background: #e8f2fc; color: #164a80; font-size: .74rem; font-weight: 740; }
+    .card-context { color: var(--muted); font-size: .75rem; }
+    .category { color: var(--blue); font-size: .8rem; font-weight: 740; margin: 0 0 6px; }
+    .card h3 { margin: 0; line-height: 1.35; font-size: .98rem; overflow-wrap: anywhere; }
+    .card-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .82rem; color: var(--muted); margin: 6px 0 10px; }
+    .card-action { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); color: var(--blue); font-size: .8rem; font-weight: 690; }
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
+    .pagination button { padding: 6px 12px; border: 1px solid #c8d4e2; border-radius: 6px; background: white; color: var(--blue); font-size: .85rem; font-weight: 690; }
+    .pagination button:not(:disabled):hover { border-color: var(--blue); }
+    .pagination button:disabled { background: transparent; color: var(--muted); cursor: default; }
+    .page-status { min-width: 6em; color: var(--muted); text-align: center; font-size: .85rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 0; list-style: none; }
+    .tags li { padding: 2px 7px; border: 1px solid #dbe7f4; border-radius: 4px; color: #214672; background: #eff5fc; font-size: .73rem; }
+    .feature {
+      grid-column: 1 / -1;
+      min-width: 0;
+      container-type: inline-size;
+      padding: clamp(16px, 2.7vw, 32px);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 2px 5px #14223908;
+    }
+    .feature-lead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(18px, 3vw, 34px);
+    }
+    @container (min-width: 650px) {
+      .feature-lead:has(.feature-photo img:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      }
+    }
+    .feature-copy { min-width: 0; overflow-wrap: anywhere; }
+    .feature-meta { margin: 0 0 9px; color: var(--blue); font-size: .8rem; font-weight: 720; }
+    .feature h3 {
+      max-width: 24ch;
+      margin: 0;
+      font-size: clamp(1.9rem, 3.35vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .feature h3 a { text-decoration: none; }
+    .feature h3 a:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
+    .feature-intro { max-width: 53ch; margin: 14px 0 0; color: var(--muted); font-size: clamp(.96rem, 1.55vw, 1.1rem); }
+    .feature-photo { min-width: 0; margin: 0; }
+    .feature-photo:has(img[hidden]) { display: none; }
+    .feature-photo img {
+      width: 100%;
+      max-height: clamp(240px, 40vh, 360px);
+      object-fit: contain;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+    }
+    .feature-photo figcaption { font-size: .76rem; }
+    .feature-notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: 0 clamp(16px, 2.6vw, 28px);
+      margin: clamp(20px, 3vw, 32px) 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .feature-note { padding-top: 13px; }
+    .feature-note dt { color: var(--ink); font-size: .94rem; font-weight: 760; }
+    .feature-note dd { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+    .feature-action { display: inline-flex; gap: 9px; margin-top: 19px; color: var(--blue); font-size: .92rem; font-weight: 750; text-underline-offset: 4px; }
+    .feature-action:hover { color: var(--navy); }
+    .case { padding-block: 32px 65px; }
+    .back { display: inline-block; margin-bottom: 22px; color: var(--blue); font-size: .9rem; text-underline-offset: 4px; }
+    .case-heading, .case-body { max-width: 790px; }
+    .case-heading h1 { margin: 5px 0 11px; font-size: clamp(2rem, 5.5vw, 3.65rem); line-height: 1.12; letter-spacing: -.03em; }
+    .case-summary { margin: 0 0 16px; color: var(--muted); font-size: 1.12rem; }
+    .case-body section { margin-top: 27px; }
+    .case-body h2 { margin-bottom: 7px; font-size: 1.32rem; }
+    .case-body p { margin-block: 5px 12px; overflow-wrap: anywhere; }
+    .case-body ul { margin-top: 6px; padding-left: 1.3rem; }
+    .case-body li + li { margin-top: 6px; }
+    figure { margin: 20px 0 0; }
+    figure img, figure video { width: 100%; max-height: 465px; object-fit: contain; border: 1px solid var(--line); border-radius: 9px; background: #e8edf4; }
+    figcaption { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+    .reference-links a { color: var(--blue); text-underline-offset: 3px; }
+    .status { color: var(--muted); }
+    .site-footer { padding-block: 18px; color: #d2dfed; font-size: .84rem; }
+    @media (max-width: 850px) {
+      .wrap { width: calc(100% - 44px); }
+      .hero-inner { min-height: auto; }
+    }
+    @media (max-width: 700px) {
+      .project-layout { grid-template-columns: minmax(0, 1fr); }
+      .filter-groups { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px 13px; }
+    }
+    @media (max-width: 610px) {
+      .wrap { width: calc(100% - 34px); }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); }
+      .hero-inner { padding-block: 35px; }
+      .projects { padding-top: 27px; }
+      .header-inner { min-height: 59px; }
+    }
+    @container (max-width: 649px) {
+      .feature-photo img { width: auto; max-width: 100%; max-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">&gt;_</span>林泰村的技術專案集</a>
+      <nav class="site-nav" aria-label="主選單"><a href="#projects">專案案例</a></nav>
+    </div>
+  </header>
+  <main>
+    <div id="home-view">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div>
+            <h1>EdgeAI <span>技術作品集</span></h1>
+            <p class="intro">這裡收錄我在邊緣 AI 與工業自動化的實作案例，涵蓋 OpenVINO 平台驗證、智慧讀表、工安影像監控，以及 AMR 與機械手臂整合。</p>
+            <div class="hero-actions">
+              <a class="primary" href="#projects">瀏覽專案 <span aria-hidden="true">↓</span></a>
+              <button class="folder-button" id="folder-button" type="button" hidden>載入資料夾</button>
+              <input type="file" id="folder" webkitdirectory multiple hidden>
+            </div>
+          </div>
+          <section class="profile" aria-labelledby="profile-title">
+            <div class="profile-heading">
+              <h2 id="profile-title"><span lang="en">Taicun Lin</span> 林泰村</h2>
+              <span class="portfolio-period">2013 至今</span>
+            </div>
+            <p class="role" lang="en">Principal AI Application Engineer</p>
+            <h3>技術專長</h3>
+            <dl class="skills">
+              <div><dt>邊緣推論</dt><dd>OpenVINO、CPU／GPU／NPU 部署</dd></div>
+              <div><dt>工業視覺</dt><dd>模型訓練、視覺偵測與 VLM</dd></div>
+              <div><dt>設備整合</dt><dd>AMR、ROS 2、MQTT、Modbus</dd></div>
+            </dl>
+            <a class="resume-link" href="https://taicun-lin.github.io/resume/online/en.html" target="_blank" rel="noopener" aria-label="英文履歷（在新分頁開啟）">英文履歷 <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </section>
+      <section class="wrap projects" id="projects" aria-labelledby="projects-title">
+        <div class="project-toolbar">
+          <h2 id="projects-title">專案案例</h2>
+          <p class="project-count" id="project-count" role="status"></p>
+        </div>
+        <div class="project-layout no-filters" id="project-layout">
+          <aside id="filter-sidebar" aria-label="專案篩選" hidden>
+            <details class="filter-panel" id="filter-panel" open>
+              <summary>篩選專案</summary>
+              <div class="filter-groups" id="filter-groups"></div>
+              <button type="button" class="reset-filters" id="reset-filters">清除篩選</button>
+            </details>
+          </aside>
+          <div class="project-results">
+            <p class="status" id="catalog-status" role="status">正在載入專案…</p>
+            <div class="grid" id="project-grid"></div>
+            <nav class="pagination" id="project-pagination" aria-label="專案分頁" hidden>
+              <button type="button" id="previous-page">上一頁</button>
+              <span class="page-status" id="page-status" role="status"></span>
+              <button type="button" id="next-page">下一頁</button>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="wrap case" id="case-view" hidden>
+      <a class="back" href="#projects">← 返回專案列表</a>
+      <div id="case-content"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">林泰村 Taicun Lin · Edge AI 技術專案集</div></footer>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const siteTitle = document.title;
+    const isLocal = location.protocol === "file:";
+    const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    const mediaFile = /^[a-z0-9][a-z0-9._-]*\.(?:avif|webp|png|jpe?g|gif|mp4|webm)$/i;
+    const status = byId("catalog-status");
+    const grid = byId("project-grid");
+    const filterGroups = byId("filter-groups");
+    const filterFields = [
+      { key: "experience", label: "經歷", missing: "經歷未填" },
+      { key: "category", label: "技術分類", missing: "未分類" },
+      { key: "year", label: "年份", missing: "年份未填" },
+    ];
+    const pageSize = 5;
+    const selections = new Map();
+    const filterButtons = [];
+    let projects = [];
+    let currentPage = 1;
+    let catalogLoaded = false;
+    let importVersion = 0;
+    let routeVersion = 0;
+    let readProjectJson;
+    let localFiles = new Map();
+    const localAssets = new Map();
+    const caseCache = new Map();
+    let loadStatus = "";
+
+    function node(tag, className, text) {
+      const item = document.createElement(tag);
+      if (className) item.className = className;
+      if (text !== undefined) item.textContent = text;
+      return item;
+    }
+
+    function projectPath(project) {
+      return "data/" + (project.folder ?? project.id) + "/";
+    }
+
+    function assetUrl(project, filename) {
+      if (!mediaFile.test(filename)) return null;
+      const path = projectPath(project) + filename;
+      if (!isLocal) return new URL(path, location.href).href;
+      const file = localFiles.get(path);
+      if (!file) return null;
+      if (!localAssets.has(path)) localAssets.set(path, URL.createObjectURL(file));
+      return localAssets.get(path);
+    }
+
+    function image(project, item, preferThumbnail = false) {
+      const files = preferThumbnail ? [item.thumbnail, item.file] : [item.file, item.thumbnail];
+      const [first, second] = files.map((file) => file ? assetUrl(project, file) : null);
+      const src = first || second;
+      if (!src) return null;
+      const img = node("img");
+      img.src = src;
+      img.alt = item.alt ?? "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        if (second && second !== src && img.src === src) img.src = second;
+        else img.hidden = true;
+      });
+      return img;
+    }
+
+    function tagList(tags) {
+      const list = node("ul", "tags");
+      list.append(...tags.map((tag) => node("li", "", tag)));
+      return list;
+    }
+
+    function renderFeature(project) {
+      const feature = project.feature;
+      const article = node("article", "feature");
+      const lead = node("div", "feature-lead");
+      const copy = node("div", "feature-copy");
+      const href = "#project/" + project.id;
+      const headline = node("a", "", feature?.title || project.title);
+      headline.href = href;
+      const heading = node("h3");
+      heading.append(headline);
+      copy.append(
+        node("p", "feature-meta", [project.category, project.experience, project.year].filter(Boolean).join(" · ")),
+        heading,
+        node("p", "feature-intro", feature?.intro || project.summary)
+      );
+      lead.append(copy);
+      const cover = project.cover;
+      const photo = cover && image(project, cover, cover.type === "video");
+      if (photo) {
+        const frame = node("figure", "feature-photo");
+        photo.loading = "eager";
+        frame.append(photo);
+        if (cover.caption) frame.append(node("figcaption", "", cover.caption));
+        lead.append(frame);
+      }
+      const action = node("a", "feature-action", "閱讀完整案例");
+      action.href = href;
+      action.setAttribute("aria-label", "閱讀完整案例：" + project.title);
+      const arrow = node("span", "", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      action.append(arrow);
+      article.append(lead, action);
+
+      const addNotes = (sections) => {
+        const list = node("dl", "feature-notes");
+        for (const { title, text } of sections) {
+          if (!title || !text) continue;
+          const item = node("div", "feature-note");
+          item.append(node("dt", "", title), node("dd", "", text));
+          list.append(item);
+        }
+        if (list.childElementCount) action.before(list);
+      };
+      if (Array.isArray(feature?.notes) && feature.notes.length) {
+        addNotes(feature.notes);
+      } else {
+        loadCase(project).then(({ sections }) => {
+          if (!article.isConnected) return;
+          const outcome = sections.find((section) => section.title === "驗證與成果");
+          const highlights = sections.filter((section) => section !== outcome).slice(0, 2);
+          if (outcome) highlights.push(outcome);
+          addNotes(highlights.map(({ title, text, points }) => ({
+            title,
+            text: text?.trim().match(/^[^。！？]+[。！？]?/)?.[0] || points?.[0],
+          })));
+        }).catch(() => {});
+      }
+      return article;
+    }
+
+    function card(project) {
+      const entry = node("a", "card");
+      entry.href = "#project/" + project.id;
+      const cover = project.cover;
+      const photo = cover && image(project, { ...cover, alt: "" }, true);
+      if (photo) {
+        if (cover.thumbnailFocus === "bottom") photo.classList.add("thumbnail-bottom");
+        entry.append(photo);
+      }
+      const copy = node("div", "card-copy");
+      const meta = node("div", "card-meta");
+      meta.append(node("span", "card-category", project.category));
+      const context = [project.experience, project.year].filter(Boolean).join(" · ");
+      if (context) meta.append(node("span", "card-context", context));
+      const action = node("span", "card-action", "查看案例");
+      const arrow = node("span", "", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      action.append(arrow);
+      copy.append(meta, node("h3", "", project.title),
+        node("p", "card-summary", project.summary));
+      copy.append(action);
+      entry.append(copy);
+      return entry;
+    }
+
+    function renderGrid() {
+      const visible = projects.filter((project) => {
+        for (const [key, value] of selections) {
+          if ((project[key] ?? null) !== value) return false;
+        }
+        return true;
+      });
+      const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
+      currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+      const first = (currentPage - 1) * pageSize;
+      grid.replaceChildren(...visible.slice(first, first + pageSize).map((project, index) => index === 0 ? renderFeature(project) : card(project)));
+      byId("project-count").textContent = catalogLoaded ? visible.length + " 個專案" : "";
+      byId("project-pagination").hidden = totalPages === 1;
+      byId("page-status").textContent = totalPages > 1 ? "第 " + currentPage + " / " + totalPages + " 頁" : "";
+      byId("previous-page").disabled = currentPage === 1;
+      byId("next-page").disabled = currentPage === totalPages;
+      status.textContent = loadStatus || (visible.length ? "" : selections.size ? "目前沒有符合條件的專案。" : "目前沒有專案。");
+      status.hidden = !status.textContent;
+    }
+
+    function updateFilters() {
+      currentPage = 1;
+      for (const { button, key, value } of filterButtons) {
+        button.setAttribute("aria-pressed", String(value === undefined
+          ? !selections.has(key) : selections.get(key) === value));
+      }
+      renderGrid();
+    }
+
+    function renderFilters() {
+      filterGroups.replaceChildren();
+      filterButtons.length = 0;
+      for (const { key, label, missing } of filterFields) {
+        const values = [...new Set(projects.map((project) => project[key] ?? null))];
+        if (values.length < 2) continue;
+        if (key === "year") values.sort((a, b) => (b ?? 0) - (a ?? 0));
+        const group = node("fieldset", "filter-group");
+        group.append(node("legend", "", label));
+        for (const value of [undefined, ...values]) {
+          const choice = value === undefined ? "全部" : value ?? missing;
+          const button = node("button", "filter-choice", choice);
+          button.type = "button";
+          button.addEventListener("click", () => {
+            if (value === undefined) selections.delete(key);
+            else selections.set(key, value);
+            updateFilters();
+          });
+          filterButtons.push({ button, key, value });
+          group.append(button);
+        }
+        filterGroups.append(group);
+      }
+      const hasFilters = filterButtons.length > 0;
+      byId("filter-sidebar").hidden = !hasFilters;
+      byId("project-layout").classList.toggle("no-filters", !hasFilters);
+      updateFilters();
+    }
+
+    function figure(project, item) {
+      const frame = node("figure");
+      if (item.type === "video") {
+        const src = assetUrl(project, item.file);
+        if (!src) return null;
+        const video = node("video");
+        video.controls = true;
+        video.preload = "none";
+        video.playsInline = true;
+        video.src = src;
+        if (item.caption) video.setAttribute("aria-label", item.caption);
+        frame.append(video);
+      } else {
+        const photo = image(project, item);
+        if (!photo) return null;
+        frame.append(photo);
+      }
+      if (item.caption) frame.append(node("figcaption", "", item.caption));
+      return frame;
+    }
+
+    function renderSection(section, headingTag) {
+      const part = node("section");
+      part.append(node(headingTag, "", section.title));
+      if (section.text) part.append(node("p", "", section.text));
+      if (section.points?.length) {
+        const list = node("ul");
+        list.append(...section.points.map((point) => node("li", "", point)));
+        part.append(list);
+      }
+      return part;
+    }
+
+    function renderCase(project, details) {
+      const article = node("article");
+      const heading = node("header", "case-heading");
+      heading.append(node("p", "category", project.category), node("h1", "", project.title),
+        node("p", "case-summary", project.summary), tagList(project.tags));
+      const body = node("div", "case-body");
+      const lead = project.cover && figure(project, project.cover);
+      if (lead) body.append(lead);
+      for (const section of details.sections) body.append(renderSection(section, "h2"));
+      const media = (details.media ?? []).map((item) => figure(project, item)).filter(Boolean);
+      if (media.length) {
+        const gallery = node("section");
+        gallery.append(node("h2", "", "實作與展示"), ...media);
+        body.append(gallery);
+      }
+      const links = (details.links ?? []).filter((link) => /^https:\/\//.test(link.url));
+      if (links.length) {
+        const references = node("section", "reference-links");
+        const list = node("ul");
+        for (const link of links) {
+          const anchor = node("a", "", link.label);
+          anchor.href = link.url;
+          const row = node("li");
+          row.append(anchor);
+          list.append(row);
+        }
+        references.append(node("h2", "", "參考連結"), list);
+        body.append(references);
+      }
+      article.append(heading, body);
+      return article;
+    }
+
+    function loadCase(project) {
+      const { id } = project;
+      if (caseCache.has(id)) return caseCache.get(id);
+      const path = projectPath(project) + "project.json";
+      const request = readProjectJson(path).then((details) => {
+        if (!Array.isArray(details?.sections)) throw new Error(path + " 缺少 sections。");
+        return details;
+      }).catch((error) => {
+        if (caseCache.get(id) === request) caseCache.delete(id);
+        throw error;
+      });
+      caseCache.set(id, request);
+      return request;
+    }
+
+    async function route() {
+      const version = ++routeVersion;
+      const hash = location.hash;
+      const insideCase = hash.startsWith("#project/") && (!isLocal || catalogLoaded);
+      byId("home-view").hidden = insideCase;
+      byId("case-view").hidden = !insideCase;
+      if (!insideCase) {
+        document.title = siteTitle;
+        byId("case-content").replaceChildren();
+        if (hash === "#projects") byId("projects").scrollIntoView();
+        else if (hash === "#home") window.scrollTo(0, 0);
+        return;
+      }
+      const project = projects.find((item) => item.id === hash.slice("#project/".length));
+      document.title = project ? project.title + "｜林泰村的技術專案集" : siteTitle;
+      const content = byId("case-content");
+      window.scrollTo(0, 0);
+      if (!project) {
+        const message = catalogLoaded ? "找不到這個專案。" : loadStatus || "等待載入專案資料…";
+        content.replaceChildren(node("p", "status", message));
+        return;
+      }
+      const pending = node("p", "status", "正在載入案例…");
+      pending.setAttribute("role", "status");
+      content.replaceChildren(pending);
+      try {
+        const details = await loadCase(project);
+        if (version === routeVersion) content.replaceChildren(renderCase(project, details));
+      } catch (error) {
+        if (version !== routeVersion) return;
+        console.error(error);
+        pending.textContent = "案例載入失敗。請返回專案列表後再開啟。";
+      }
+    }
+
+    async function install(readJson, files = new Map()) {
+      const version = ++importVersion;
+      try {
+        const catalog = await readJson("index.json");
+        if (!Array.isArray(catalog.projects)) throw new Error("index.json 缺少 projects。");
+        if (version !== importVersion) return;
+        const ids = new Set();
+        projects = catalog.projects.filter((project) => {
+          if (typeof project?.id !== "string" || !validId.test(project.id) || ids.has(project.id) ||
+              (project.folder !== undefined && (typeof project.folder !== "string" || !validId.test(project.folder))) ||
+              !project.title || !project.category || !project.summary || !Array.isArray(project.tags)) {
+            return false;
+          }
+          ids.add(project.id);
+          return true;
+        });
+        const failures = catalog.projects.length - projects.length;
+        for (const url of localAssets.values()) URL.revokeObjectURL(url);
+        localAssets.clear();
+        localFiles = files;
+        readProjectJson = readJson;
+        caseCache.clear();
+        selections.clear();
+        catalogLoaded = true;
+        loadStatus = failures ? failures + " 筆專案索引格式有誤，請確認 index.json。" : "";
+        renderFilters();
+        if (isLocal && !failures) byId("folder-button").hidden = true;
+        route();
+      } catch (error) {
+        if (version !== importVersion) return;
+        console.error(error);
+        loadStatus = "專案索引載入失敗，請確認 blog 資料夾內的 index.json。";
+        renderGrid();
+        route();
+      }
+    }
+
+    byId("filter-panel").open = !matchMedia("(max-width: 700px)").matches;
+    for (const [id, step] of [["previous-page", -1], ["next-page", 1]]) {
+      byId(id).addEventListener("click", () => {
+        currentPage += step;
+        renderGrid();
+        byId("projects").scrollIntoView();
+      });
+    }
+    byId("reset-filters").addEventListener("click", () => {
+      selections.clear();
+      updateFilters();
+    });
+    window.addEventListener("hashchange", route);
+    if (isLocal) {
+      const folderButton = byId("folder-button");
+      const folderInput = byId("folder");
+      folderButton.hidden = false;
+      status.hidden = true;
+      folderButton.addEventListener("click", () => folderInput.click());
+      folderInput.addEventListener("change", (event) => {
+        const files = new Map([...event.target.files].map((file) => [
+          file.webkitRelativePath.split("/").slice(1).join("/"), file,
+        ]));
+        if (!files.size) return;
+        event.target.value = "";
+        install(async (path) => {
+          const file = files.get(path);
+          if (!file) throw new Error("缺少 " + path);
+          return JSON.parse(await file.text());
+        }, files);
+      });
+    } else {
+      install(async (path) => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(path + "：HTTP " + response.status);
+        return response.json();
+      });
+    }
+    route();
+  </script>
+</body>
+</html>

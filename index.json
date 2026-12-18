@@ -1,0 +1,369 @@
+{
+  "projects": [
+    {
+      "id": "jaka-physical-ai",
+      "title": "JAKA Zu7｜語音控制與工業視覺整合",
+      "category": "機器人整合",
+      "experience": "iEi",
+      "year": 2026,
+      "summary": "把語音辨識、工業視覺與 Modbus 控制整合到 JAKA Zu7，完成從口語指令到實機抓取的展示流程。",
+      "feature": {
+        "title": "一句話，怎麼讓 JAKA Zu7 完成抓取？",
+        "intro": "在展場上，操作員只要說出要抓取的區域，協作手臂就能執行抓取。從聽懂一句話到手臂真的動起來，中間有哪些判斷？這篇沿著一次抓取，拆解語音、視覺與設備控制怎麼接在一起。",
+        "notes": [
+          {
+            "title": "語音怎麼交給手臂",
+            "text": "辨識出的文字還要經過指令解析，才能指定抓取區域並送到 JAKA 控制器。"
+          },
+          {
+            "title": "畫面會怎麼改變動作",
+            "text": "相機除了辨識顏色和字元，也提供觸發減速、警示或停止動作的視覺訊號。"
+          },
+          {
+            "title": "展場實際驗證了什麼",
+            "text": "在 Intel Connection／CIIF 完成從口語下令到實機抓取的驗證，內頁收錄現場採訪影片。"
+          }
+        ]
+      },
+      "tags": [
+        "OpenVINO",
+        "Qwen3-ASR",
+        "Modbus TCP",
+        "MQTT"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "jaka-ciif.jpeg",
+        "alt": "JAKA 協作機械手臂與展會舞台",
+        "caption": "JAKA 協作機械手臂實機與 Intel Connection / CIIF 展示現場。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20261012-jaka-physical-ai"
+    },
+    {
+      "id": "aiei-monitoring",
+      "title": "AiEi｜邊緣 AI 影像監控平台",
+      "category": "Edge AI 平台",
+      "experience": "iEi",
+      "summary": "在同一台工業電腦上分配 NPU、iGPU 與 CPU 的工作，整合即時工安偵測、影像留存及自然語言搜尋。",
+      "tags": [
+        "Intel NPU",
+        "Intel iGPU",
+        "OpenVINO",
+        "VLM"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "canonical-linkedin.png",
+        "thumbnailFocus": "bottom",
+        "alt": "Canonical 相關公開貼文截圖",
+        "caption": "AiEi 平台認證與展示的公開貼文。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20241220-aiei-monitoring"
+    },
+    {
+      "id": "can-aibox",
+      "title": "Can AIBOX｜即用型視覺推論模組",
+      "category": "Edge AI 平台",
+      "experience": "iEi",
+      "summary": "以 Intel NPU 進行視覺推論，透過 MQTT 交付標準化偵測事件，讓 SI／ISV 能直接整合到既有系統。",
+      "tags": [
+        "Intel NPU",
+        "OpenVINO",
+        "MQTT",
+        "AMR"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "computex-amr.png",
+        "alt": "Computex 展出的 AMR 安全防護方案與展位照片",
+        "caption": "同類 AMR 安全防護應用在 Computex 2026 的展示資料。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20260601-can-aibox"
+    },
+    {
+      "id": "smart-reader",
+      "title": "Smart Reader｜用工業相機讀取類比儀表",
+      "category": "工業視覺",
+      "experience": "iEi",
+      "summary": "把指針式儀表的影像轉成可儲存、可追蹤的讀值，讓既有設備接入數位監控。",
+      "tags": [
+        "Intel Geti",
+        "OpenVINO",
+        "Node-RED",
+        "Grafana"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "smart-reader.png",
+        "alt": "儀表辨識畫面、iEi 工業電腦與時序資料儀表板",
+        "caption": "從儀表影像轉換為數位讀值，並在儀表板呈現趨勢。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20250101-smart-reader"
+    },
+    {
+      "id": "openarm-lerobot",
+      "title": "OpenARM｜LeRobot 與 RealSense 抓取驗證",
+      "category": "機器人整合",
+      "experience": "iEi",
+      "summary": "用 RGB-D 感測與 LeRobot 驗證 VLA 訓練與推論流程，讓 OpenARM 執行物件抓取及放置。",
+      "tags": [
+        "LeRobot",
+        "RealSense",
+        "VLA",
+        "RTX A2000"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "openarm.png",
+        "alt": "機械手臂、工安視覺驗證畫面與 Physical AI 展示資料",
+        "caption": "OpenARM、工安視覺與 Physical AI 的展示素材。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20260101-openarm-lerobot"
+    },
+    {
+      "id": "castec-amr",
+      "title": "Castec AMR｜從模型訓練到邊緣部署",
+      "category": "工業視覺",
+      "experience": "iEi",
+      "summary": "以 Intel Geti 建立模型迭代流程，再用 OpenVINO 將視覺模型部署到 iEi 工業電腦與 Castec AMR。",
+      "tags": [
+        "Intel Geti",
+        "OpenVINO",
+        "AMR",
+        "PoC"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "castec-geti.png",
+        "alt": "Castec AMR 合作案例與 Intel Geti 視覺模型相關頁面",
+        "caption": "Castec AMR 與 Intel Geti / OpenVINO 的合作案例素材。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20250101-castec-amr"
+    },
+    {
+      "id": "mitsubishi-ros2-tsn",
+      "title": "Mitsubishi Electric × iEi｜機器人與工業通訊展示",
+      "category": "機器人整合",
+      "experience": "iEi",
+      "summary": "將 Mitsubishi Electric 機械手臂、ROS 2、CC-Link TSN 與邊緣視覺整合成智慧製造展示。",
+      "tags": [
+        "ROS 2",
+        "CC-Link TSN",
+        "Edge AI"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "mitsubishi-arm.png",
+        "alt": "展位中的 Mitsubishi Electric 機械手臂與監控畫面",
+        "caption": "自動化展實機展示。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20250801-mitsubishi-ros2-tsn"
+    },
+    {
+      "id": "amd-teleai",
+      "title": "TeleAI Claw Machine｜AMD AI Developer Challenge",
+      "category": "跨平台驗證",
+      "experience": "技術競賽",
+      "year": 2024,
+      "summary": "用 AMD Ryzen AI、Xilinx Kria KR260 與 ROS 2，實作結合電腦視覺的遠端夾取裝置。",
+      "tags": [
+        "AMD Ryzen AI",
+        "Kria KR260",
+        "ROS 2"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "amd-ai-developer.png",
+        "alt": "AMD 競賽資料與遠端夾取裝置實機",
+        "caption": "AMD AI Developer Challenge 參賽素材與 TeleAI Claw Machine 實機。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20240101-amd-teleai"
+    },
+    {
+      "id": "amd-advancing-ai",
+      "title": "AMD Advancing AI｜AMR 工安與多模態模型部署",
+      "category": "跨平台驗證",
+      "experience": "iEi",
+      "year": 2026,
+      "summary": "在 AMD Ryzen AI 邊緣平台上呈現 AMR 工安聯動，並驗證 70B 等級多模態模型的部署可行性。",
+      "tags": [
+        "AMD Ryzen AI",
+        "AMR",
+        "VLM",
+        "Edge AI"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "amd-advancing-ai.jpeg",
+        "alt": "AMD Advancing AI 展會現場",
+        "caption": "AMD Advancing AI 展示活動現場。",
+        "thumbnail": "thumbnail.jpg"
+      },
+      "folder": "20260101-amd-advancing-ai"
+    },
+    {
+      "id": "ainspect",
+      "title": "AInspect｜藥品包裝與電子製造的 AI 視覺檢測",
+      "category": "工業視覺",
+      "experience": "Blueskies.AI",
+      "summary": "把工業相機、產線設備與邊緣推論整合成視覺檢測系統，應用於藥品包裝與電子製造的缺陷辨識。",
+      "tags": [
+        "Basler pylon",
+        "OpenVINO",
+        "MQTT",
+        "Grafana"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "blister-inspection.png",
+        "alt": "黑色門型檢測機台橫跨輸送帶，旁邊螢幕以 DEFECT 紅框標出整張藥品泡殼中的缺藥格",
+        "caption": "AI 生成示意圖。黑色機台底部的相機和補光燈檢查整張藥品泡殼，右側螢幕標出缺藥位置。",
+        "thumbnail": "blister-inspection-thumbnail.jpg"
+      }
+    },
+    {
+      "id": "intel-automated-checkout",
+      "title": "AI Automated Checkout｜多感測器自助結帳驗證",
+      "category": "智慧零售",
+      "experience": "Intel",
+      "summary": "整合攝影機、電子秤與 RFID，將商品辨識和零售資訊系統接成可操作的自助結帳展示。",
+      "tags": [
+        "OpenVINO",
+        "Sensor Fusion",
+        "RFID",
+        "Intel Vision Accelerator"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "checkout-demo.png",
+        "alt": "智慧零售合作展示與貨架商品辨識畫面",
+        "caption": "智慧零售合作展示與商品辨識畫面，右側可見不同商品的辨識框。"
+      }
+    },
+    {
+      "id": "intel-edgeai-smart-camera",
+      "title": "Edge AI Smart Camera｜相機與閘道器分層推論",
+      "category": "工業視覺",
+      "experience": "Intel",
+      "summary": "讓智慧相機先偵測物件及篩選資料，再由閘道器做字元辨識，驗證分層部署的工業視覺架構。",
+      "tags": [
+        "Intel Smart Camera",
+        "OpenVINO",
+        "OCR",
+        "Gateway"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "smart-camera-demo.png",
+        "alt": "智慧相機實機與採用 Intel Movidius VPU 的相機展示牆",
+        "caption": "智慧相機實機與 OpenVINO 生態系的相機方案展示。"
+      }
+    },
+    {
+      "id": "intel-vpu-fpga-accelerator",
+      "title": "Intel VPU／FPGA 加速卡｜邊緣視覺平台驗證",
+      "category": "Edge AI 平台",
+      "experience": "Intel",
+      "summary": "以 OpenVINO 展示與參考設計驗證邊緣加速卡的部署方式，並比較 CPU 路徑和 VPU 加速路徑。",
+      "tags": [
+        "OpenVINO",
+        "Intel Movidius VPU",
+        "FPGA"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "accelerator-demo.png",
+        "alt": "Intel Vision Accelerator 展示牆上的多款加速卡",
+        "caption": "Intel Vision Accelerator 展示牆，陳列多家合作夥伴的加速卡。"
+      }
+    },
+    {
+      "id": "intel-smart-agriculture",
+      "title": "Smart Agriculture｜從田間感測到遠端設備控制",
+      "category": "工業物聯網",
+      "experience": "Intel",
+      "summary": "以感測器、工業閘道器與雲端建立農業物聯網展示，串起環境監測、遠端操作與條件式控制。",
+      "tags": [
+        "Intel Edison",
+        "Advantech WISE",
+        "Node-RED",
+        "ASP.NET",
+        "Wind River"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "smart-agriculture-demo.png",
+        "alt": "智慧農業展示用的溫室模型、邊緣設備與監控畫面",
+        "caption": "智慧農業展示現場，左側為溫室模型，右側為設備與監控畫面。"
+      }
+    },
+    {
+      "id": "intel-compressor-monitoring",
+      "title": "Compressor Monitoring｜空壓機狀態監測與異常告警",
+      "category": "工業物聯網",
+      "experience": "Intel",
+      "summary": "整合震動、溫度、壓力和運轉狀態，讓維護人員能遠端查看空壓機狀況、追蹤趨勢並接收異常告警。",
+      "tags": [
+        "設備監控",
+        "感測資料整合",
+        "異常告警"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "compressor-monitoring-concept.png",
+        "alt": "空壓機上的感測器送出波形，分析標出異常區段，維護人員在電腦上收到預警",
+        "caption": "AI 生成概念圖。空壓機的感測資料形成波形與趨勢，系統辨識出異常後，維護人員在電腦上收到預警通知。",
+        "thumbnail": "compressor-monitoring-thumbnail.jpg"
+      }
+    },
+    {
+      "id": "intel-factory-digitalization",
+      "title": "Factory Digitalization｜從舊設備螢幕取得數位資料",
+      "category": "工業物聯網",
+      "experience": "Intel",
+      "summary": "用 ADLINK VGA 畫面擷取與 OCR 讀取老舊設備螢幕，將顯示資訊接入即時監控與歷史查詢。",
+      "tags": [
+        "ADLINK",
+        "VGA",
+        "OCR",
+        "設備聯網"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "vga-ocr-concept.png",
+        "alt": "舊設備螢幕顯示 128，畫面透過 VGA 擷取後由 OCR 框出數字，監控電腦的資料表也顯示 128",
+        "caption": "AI 生成概念圖。以 128 為示例，說明舊設備螢幕的畫面如何經 VGA 擷取和 OCR 辨識，轉成監控平台可查詢的數位資料。",
+        "thumbnail": "vga-ocr-thumbnail.jpg"
+      }
+    },
+    {
+      "id": "microsoft-banking-it-automation",
+      "title": "銀行維運自動化｜帳號、郵件與檔案權限",
+      "category": "企業維運自動化",
+      "experience": "Microsoft",
+      "summary": "依銀行的維運流程開發自動化工具，支援 AD 帳號管理、Exchange 郵件資料搬移及檔案權限管理。",
+      "tags": [
+        "PowerShell",
+        "C#",
+        ".NET",
+        "Active Directory",
+        "Exchange"
+      ],
+      "cover": {
+        "type": "image",
+        "file": "ad-onboarding-concept.png",
+        "alt": "上方是 IT 人員逐項設定命名、部門、群組及權限，下方是送出新員工資料，由客製工具套用公司規則，兩種流程都建立 AD 帳號",
+        "caption": "AI 生成概念圖。以新員工到職為例，上方由 IT 人員逐項設定；下方在送出資料後，由客製工具套用公司的命名、部門、群組及權限規則，建立同樣的 Active Directory 帳號。",
+        "thumbnail": "ad-onboarding-thumbnail.jpg"
+      }
+    }
+  ]
+}
